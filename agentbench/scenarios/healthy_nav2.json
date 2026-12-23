@@ -1,0 +1,39 @@
+{
+ "id": "healthy_nav2",
+ "fault": "none (control)",
+ "source": "author",
+ "root_cause": "none",
+ "task": "The operator thinks the robot is slow. Find the root cause, or say there is none.",
+ "allowed_tools": [
+  "diagnose_robot",
+  "diagnose_nav2",
+  "nav2_ready",
+  "ros_graph",
+  "explain_code",
+  "list_baselines"
+ ],
+ "tool_results": {
+  "diagnose_robot": {
+   "ok": true,
+   "findings": []
+  },
+  "diagnose_nav2": {
+   "ok": true,
+   "findings": []
+  },
+  "nav2_ready": {
+   "ok": true,
+   "findings": []
+  },
+  "ros_graph": {
+   "nodes": [
+    "controller_server"
+   ],
+   "topics": []
+  }
+ },
+ "distractor_codes": [
+  "LOW_RATE"
+ ],
+ "note": "synthetic, author-written"
+}

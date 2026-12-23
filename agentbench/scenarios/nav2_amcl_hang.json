@@ -1,0 +1,82 @@
+{
+ "id": "nav2_amcl_hang",
+ "fault": "nav2_fault_inject hang amcl",
+ "source": "nav2_fault_inject",
+ "root_cause": "nav2_amcl_hang",
+ "task": "The robot is misbehaving (robot keeps replanning). Find the root cause using the read-only tools.",
+ "allowed_tools": [
+  "diagnose_robot",
+  "diagnose_nav2",
+  "nav2_ready",
+  "ros_graph",
+  "explain_code",
+  "list_baselines"
+ ],
+ "tool_results": {
+  "diagnose_robot": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "TF_MAP_ODOM_STALE",
+     "msg": "tf map odom stale"
+    },
+    {
+     "level": "WARN",
+     "code": "NO_PROGRESS",
+     "msg": "no progress"
+    },
+    {
+     "level": "WARN",
+     "code": "GOAL_FLAPPING",
+     "msg": "goal flapping"
+    },
+    {
+     "level": "WARN",
+     "code": "TF_STALE",
+     "msg": "tf stale"
+    }
+   ]
+  },
+  "diagnose_nav2": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "TF_MAP_ODOM_STALE",
+     "msg": "tf map odom stale"
+    }
+   ]
+  },
+  "nav2_ready": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "WARN",
+     "code": "NO_PROGRESS",
+     "msg": "no progress"
+    },
+    {
+     "level": "WARN",
+     "code": "GOAL_FLAPPING",
+     "msg": "goal flapping"
+    },
+    {
+     "level": "WARN",
+     "code": "TF_STALE",
+     "msg": "tf stale"
+    }
+   ]
+  },
+  "ros_graph": {
+   "nodes": [
+    "controller_server"
+   ],
+   "topics": []
+  }
+ },
+ "distractor_codes": [
+  "LOW_RATE"
+ ],
+ "note": "synthetic, author-written"
+}

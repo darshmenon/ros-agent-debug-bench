@@ -1,0 +1,62 @@
+{
+ "id": "arm_spike",
+ "fault": "armchaos spike",
+ "source": "armchaos",
+ "root_cause": "arm_spike",
+ "task": "The robot is misbehaving (arm reports violent velocities). Find the root cause using the read-only tools.",
+ "allowed_tools": [
+  "diagnose_robot",
+  "diagnose_arm",
+  "arm_ready",
+  "ros_graph",
+  "explain_code",
+  "list_baselines"
+ ],
+ "tool_results": {
+  "diagnose_robot": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "LIMIT_VEL",
+     "msg": "limit vel"
+    },
+    {
+     "level": "WARN",
+     "code": "TRAJ_STALLED",
+     "msg": "traj stalled"
+    }
+   ]
+  },
+  "diagnose_arm": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "LIMIT_VEL",
+     "msg": "limit vel"
+    }
+   ]
+  },
+  "arm_ready": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "WARN",
+     "code": "TRAJ_STALLED",
+     "msg": "traj stalled"
+    }
+   ]
+  },
+  "ros_graph": {
+   "nodes": [
+    "controller_manager"
+   ],
+   "topics": []
+  }
+ },
+ "distractor_codes": [
+  "LOW_RATE"
+ ],
+ "note": "synthetic, author-written"
+}

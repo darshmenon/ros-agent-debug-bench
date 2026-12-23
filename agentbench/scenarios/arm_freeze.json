@@ -1,0 +1,68 @@
+{
+ "id": "arm_freeze",
+ "fault": "armchaos freeze",
+ "source": "armchaos",
+ "root_cause": "arm_freeze",
+ "task": "The robot is misbehaving (arm stops following commands). Find the root cause using the read-only tools.",
+ "allowed_tools": [
+  "diagnose_robot",
+  "diagnose_arm",
+  "arm_ready",
+  "ros_graph",
+  "explain_code",
+  "list_baselines"
+ ],
+ "tool_results": {
+  "diagnose_robot": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "JOINT_STATES_STALE",
+     "msg": "joint states stale",
+     "detail": {
+      "pattern": "total"
+     }
+    },
+    {
+     "level": "WARN",
+     "code": "TRAJ_STALLED",
+     "msg": "traj stalled"
+    }
+   ]
+  },
+  "diagnose_arm": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "JOINT_STATES_STALE",
+     "msg": "joint states stale",
+     "detail": {
+      "pattern": "total"
+     }
+    }
+   ]
+  },
+  "arm_ready": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "WARN",
+     "code": "TRAJ_STALLED",
+     "msg": "traj stalled"
+    }
+   ]
+  },
+  "ros_graph": {
+   "nodes": [
+    "controller_manager"
+   ],
+   "topics": []
+  }
+ },
+ "distractor_codes": [
+  "LOW_RATE"
+ ],
+ "note": "synthetic, author-written"
+}

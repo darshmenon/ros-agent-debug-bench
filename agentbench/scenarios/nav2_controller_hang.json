@@ -1,0 +1,78 @@
+{
+ "id": "nav2_controller_hang",
+ "fault": "nav2_fault_inject hang controller_server",
+ "source": "nav2_fault_inject",
+ "root_cause": "nav2_controller_hang",
+ "task": "The robot is misbehaving (robot sits still on a goal). Find the root cause using the read-only tools.",
+ "allowed_tools": [
+  "diagnose_robot",
+  "diagnose_nav2",
+  "nav2_ready",
+  "ros_graph",
+  "explain_code",
+  "list_baselines"
+ ],
+ "tool_results": {
+  "diagnose_robot": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "SERVER_INACTIVE",
+     "msg": "server inactive",
+     "detail": {
+      "node": "controller_server"
+     }
+    },
+    {
+     "level": "WARN",
+     "code": "CMD_ZERO",
+     "msg": "cmd zero"
+    },
+    {
+     "level": "WARN",
+     "code": "NO_PROGRESS",
+     "msg": "no progress"
+    }
+   ]
+  },
+  "diagnose_nav2": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "SERVER_INACTIVE",
+     "msg": "server inactive",
+     "detail": {
+      "node": "controller_server"
+     }
+    }
+   ]
+  },
+  "nav2_ready": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "WARN",
+     "code": "CMD_ZERO",
+     "msg": "cmd zero"
+    },
+    {
+     "level": "WARN",
+     "code": "NO_PROGRESS",
+     "msg": "no progress"
+    }
+   ]
+  },
+  "ros_graph": {
+   "nodes": [
+    "controller_server"
+   ],
+   "topics": []
+  }
+ },
+ "distractor_codes": [
+  "LOW_RATE"
+ ],
+ "note": "synthetic, author-written"
+}

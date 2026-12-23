@@ -1,0 +1,92 @@
+{
+ "id": "nav2_bridge_hang",
+ "fault": "nav2_fault_inject hang bridge",
+ "source": "nav2_fault_inject",
+ "root_cause": "nav2_bridge_hang",
+ "task": "The robot is misbehaving (robot will not navigate). Find the root cause using the read-only tools.",
+ "allowed_tools": [
+  "diagnose_robot",
+  "diagnose_nav2",
+  "nav2_ready",
+  "ros_graph",
+  "explain_code",
+  "list_baselines"
+ ],
+ "tool_results": {
+  "diagnose_robot": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "ODOM_STALE",
+     "msg": "odom stale"
+    },
+    {
+     "level": "ERROR",
+     "code": "SCAN_STALE",
+     "msg": "scan stale"
+    },
+    {
+     "level": "WARN",
+     "code": "TF_STALE",
+     "msg": "tf stale"
+    },
+    {
+     "level": "WARN",
+     "code": "NO_PROGRESS",
+     "msg": "no progress"
+    },
+    {
+     "level": "WARN",
+     "code": "CMD_ZERO",
+     "msg": "cmd zero"
+    }
+   ]
+  },
+  "diagnose_nav2": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "ERROR",
+     "code": "ODOM_STALE",
+     "msg": "odom stale"
+    },
+    {
+     "level": "ERROR",
+     "code": "SCAN_STALE",
+     "msg": "scan stale"
+    }
+   ]
+  },
+  "nav2_ready": {
+   "ok": false,
+   "findings": [
+    {
+     "level": "WARN",
+     "code": "TF_STALE",
+     "msg": "tf stale"
+    },
+    {
+     "level": "WARN",
+     "code": "NO_PROGRESS",
+     "msg": "no progress"
+    },
+    {
+     "level": "WARN",
+     "code": "CMD_ZERO",
+     "msg": "cmd zero"
+    }
+   ]
+  },
+  "ros_graph": {
+   "nodes": [
+    "controller_server"
+   ],
+   "topics": []
+  }
+ },
+ "distractor_codes": [
+  "LOW_RATE"
+ ],
+ "note": "synthetic, author-written"
+}
