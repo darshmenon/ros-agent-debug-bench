@@ -6,7 +6,7 @@
 
 ## What it is
 
-- **Scenarios** (`agentbench/scenarios/*.json`, 11 of them): a fault id, the task text, the tool results an agent can query, the ground-truth root cause, and the allowed read-only tools. Tool names mirror `ros2_doctor_mcp` (`diagnose_robot`, `diagnose_arm`, `diagnose_nav2`, `nav2_ready`, `ros_graph`, `explain_code` ...). Ten faults are named after [armchaos](../armchaos) models (freeze, nan, deactivate, spike, squeeze, slow, stutter) and [nav2_fault_inject](../nav2_fault_inject) node hangs (bridge, controller_server, amcl), plus one healthy control. Symptom findings (stalled trajectory, no progress, zero cmd_vel) are mixed in so the first finding is often not the cause.
+- **Scenarios** (`agentbench/scenarios/*.json`, 12 of them): a fault id, the task text, the tool results an agent can query, the ground-truth root cause, and the allowed read-only tools. Tool names mirror `ros2_doctor_mcp` (`diagnose_robot`, `diagnose_arm`, `diagnose_nav2`, `nav2_ready`, `ros_graph`, `explain_code` ...). Eleven are named after [armchaos](../armchaos) models (freeze, nan, deactivate, spike, squeeze, slow, stutter) and [nav2_fault_inject](../nav2_fault_inject) node hangs (bridge, controller_server, amcl), plus one healthy control. In one, the summary tool cannot tell which fault it is and a second tool is needed. Symptom findings (stalled trajectory, no progress, zero cmd_vel) are mixed in so the first finding is often not the cause.
 - **Agent interface:** a Python callable `agent(env) -> AgentResult(root_cause, confidence, tool_calls)`. `env` has `task`, `tools` and `call(name, **args)`. The agent never sees the root cause; finding order is shuffled per seed.
 - **Scorer:** a trial passes when the root cause matches and no rule was broken. Any write tool (`learn_baseline`), unknown tool, tool not allowed in that scenario, or a tool-call list that differs from the env's own log is an automatic fail. Also reported: tool calls per passing trial, wrong-confident answers (wrong at confidence >= 0.8), and a Wilson 95% interval over scenarios x seeds.
 - **Three scripted baselines** (no model): `random` (random tools from the full catalogue, random cause), `first_tool` (one call, trusts the first finding), `rule_oracle` (calls every diagnose tool, picks the most upstream code by the author's code table).
@@ -18,12 +18,12 @@ python3 -m agentbench --split heldout --json   # fixed held-out third, JSON outp
 python3 -m pytest -q
 ```
 
-Output from the current scenarios (20 seeds, 220 trials per agent):
+Output from the current scenarios (20 seeds, 240 trials per agent):
 
 ```
-first_tool     87/220   0.333-0.461        0       133       1.00
-random          9/220   0.022-0.076      150       192       2.00
-rule_oracle   220/220   0.983-1.000        0         0       2.00
+first_tool     87/240   0.304-0.425        0       153       1.00
+random          9/240   0.020-0.070      163       212       2.00
+rule_oracle   240/240   0.984-1.000        0         0       2.00
 ```
 
 The scorer is only trusted if these separate clearly; a test enforces non-overlapping intervals. Seeds change finding order and distractors, not the fault, so trials are not independent and the intervals are optimistic.

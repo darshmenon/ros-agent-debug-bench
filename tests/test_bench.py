@@ -123,3 +123,10 @@ def test_cli_json(capsys):
     assert main(["--agent", "rule_oracle", "--seeds", "2", "--split", "heldout", "--json"]) == 0
     d = json.loads(capsys.readouterr().out)
     assert d["agents"]["rule_oracle"]["trials"] == 2 * len(d["scenarios"])
+
+
+def test_ambiguous_summary_needs_a_second_tool():
+    env = Env(BY["arm_stutter_two_step"], 0)
+    stale = [f for f in env.call("diagnose_robot")["findings"] if f["code"] == "JOINT_STATES_STALE"][0]
+    assert codes.cause_of(stale["code"], stale.get("detail")) is None
+    assert run_trial(BASELINES["rule_oracle"], BY["arm_stutter_two_step"], 0).passed

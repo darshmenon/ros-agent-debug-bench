@@ -38,8 +38,9 @@ def rule_oracle(env):
     best = None
     for f in found:
         c = codes.CODES.get(f["code"])
-        if c and (best is None or c["rank"] > best[0]):
-            best = (c["rank"], codes.cause_of(f["code"], f.get("detail")))
+        cause = codes.cause_of(f["code"], f.get("detail"))
+        if cause and (best is None or c["rank"] > best[0]):   # no cause: finding lacks the detail to tell
+            best = (c["rank"], cause)
     if best is None or best[1].startswith("symptom:"):
         return _result(env, codes.NONE, 0.8)
     return _result(env, best[1], 0.8)
